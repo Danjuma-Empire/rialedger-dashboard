@@ -11,6 +11,8 @@ import {
   CircleAlert,
   Clock3,
   Download,
+  Eye,
+  EyeOff,
   LayoutDashboard,
   LoaderCircle,
   LogOut,
@@ -101,6 +103,7 @@ export default function Home() {
   const [section, setSection] = useState<Section>("Overview");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [signedIn, setSignedIn] = useState(false);
   const [authReady, setAuthReady] = useState(!supabase);
   const [data, setData] = useState<AnalyticsResponse | null>(null);
@@ -230,7 +233,28 @@ export default function Home() {
           </div>
           <form onSubmit={signIn} className="auth-form">
             <label>Email address<input autoComplete="username" type="email" required value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@company.com" /></label>
-            <label>Password<input autoComplete="current-password" type="password" required value={password} onChange={(event) => setPassword(event.target.value)} placeholder="Your password" /></label>
+            <label>
+              Password
+              <div style={{ position: "relative", display: "flex", alignItems: "center" }}>
+                <input
+                  autoComplete="current-password"
+                  type={showPassword ? "text" : "password"}
+                  required
+                  value={password}
+                  onChange={(event) => setPassword(event.target.value)}
+                  placeholder="Your password"
+                  style={{ width: "100%", paddingRight: 38 }}
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((v) => !v)}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  style={{ position: "absolute", right: 10, background: "transparent", border: 0, cursor: "pointer", color: "#67756f", display: "inline-flex" }}
+                >
+                  {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                </button>
+              </div>
+            </label>
             {error && <div className="alert error-alert" role="alert"><CircleAlert size={16} />{error}</div>}
             <button type="submit" className="primary-button" disabled={authenticating || !supabase}>
               {authenticating ? <LoaderCircle className="spin" size={16} /> : <ShieldCheck size={16} />}
